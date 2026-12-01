@@ -10,10 +10,13 @@ import IntelObjectDetector from "../components/intel/IntelObjectDetector.tsx";
 
 const intelMlEnabled = import.meta.env.PUBLIC_FEATURE_INTEL_ML !== "false";
 
-/** rnXIjl_Rzy4 — embed only; mock UI still applies to “recognition” */
-const INTEL_YOUTUBE_VIDEO_ID = "rnXIjl_Rzy4";
-/** `controls=0` hides the default player chrome; YouTube may still show a minimal tap overlay (e.g. unmute). */
-const intelYoutubeEmbedSrc = `https://www.youtube.com/embed/${INTEL_YOUTUBE_VIDEO_ID}?si=NKobSDCRfU3l8SKn&autoplay=1&mute=1&playsinline=1&rel=0&controls=0`;
+/**
+ * NASA Johnson, “Earth from Space in 4K – Expedition 65 Edition”.
+ * Public-domain ISS footage. The previous EarthCam live recording (rnXIjl_Rzy4) is no longer playable.
+ */
+const INTEL_YOUTUBE_VIDEO_ID = "yQNEKTOL_oA";
+/** `controls=0` hides the default player chrome; YouTube may still show a minimal tap overlay (e.g. unmute). `playlist` matches the video id so `loop=1` restarts it. */
+const intelYoutubeEmbedSrc = `https://www.youtube.com/embed/${INTEL_YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&playsinline=1&rel=0&controls=0&loop=1&playlist=${INTEL_YOUTUBE_VIDEO_ID}`;
 ---
 
 <ScifiLayout title="Intel deck (mock) — Sci‑Fi UI">
@@ -42,7 +45,7 @@ const intelYoutubeEmbedSrc = `https://www.youtube.com/embed/${INTEL_YOUTUBE_VIDE
               id="sf-intel-feed-embed"
               class="absolute inset-0 z-0 h-full w-full border-0"
               src={intelYoutubeEmbedSrc}
-              title="YouTube video player"
+              title="Earth from space, NASA Johnson"
               width="1280"
               height="720"
               loading="eager"
@@ -67,7 +70,7 @@ const intelYoutubeEmbedSrc = `https://www.youtube.com/embed/${INTEL_YOUTUBE_VIDE
             >
             </div>
             <p class="sr-only">
-              Embedded YouTube live stream for demonstration. Classification overlays are decorative only.
+              Embedded NASA video of Earth from space for demonstration. Classification overlays are decorative only.
             </p>
             <div
               class="pointer-events-none absolute bottom-2 left-2 z-[2] flex flex-wrap gap-2 rounded-sm bg-[color-mix(in_oklab,black_55%,transparent)] px-2 py-1 text-[0.6rem] uppercase tracking-[0.15em] text-[var(--sf-text-muted)]"

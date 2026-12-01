@@ -12,6 +12,8 @@ export default defineConfig({
     /** TensorFlow.js pulls many submodules; avoid SSR touching them and help Vite chunk resolution. */
     ssr: {
       external: ["@tensorflow/tfjs", "@tensorflow-models/coco-ssd"],
+      // MapLibre v6 is ESM-only. Bundle it for SSR instead of resolving a removed CJS entry.
+      noExternal: ["maplibre-gl"],
     },
     optimizeDeps: {
       include: ["@tensorflow/tfjs", "@tensorflow-models/coco-ssd"],

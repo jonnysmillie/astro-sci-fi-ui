@@ -76,7 +76,7 @@ async function runScan(): Promise<void> {
 }
 
 function boot(): void {
-  appendLog("optical feed: youtube live embed (autoplay muted)");
+  appendLog("optical feed: youtube embed (autoplay muted)");
 
   const btn = document.getElementById("sf-intel-scan");
   btn?.addEventListener("click", () => {
