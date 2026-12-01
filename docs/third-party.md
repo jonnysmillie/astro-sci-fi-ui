@@ -6,6 +6,10 @@ This template touches several external networks. Use this page when you fork the
 
 The tactical map can use **OpenStreetMap**-served raster tiles. Public tile endpoints have a [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). Heavy or commercial traffic should use a **dedicated tile provider** or self-hosted tiles.
 
+## MapLibre GL JS
+
+The `/map` route uses **MapLibre GL JS 6**. That release is ESM-only: the map component sets the worker URL with Vite’s `?worker&url` import so tiles load in dev and in the production build. Keep the attribution control visible.
+
 ## Carto, OpenTopoMap, and other basemaps
 
 Additional presets may pull tiles from **Carto**, **OpenTopoMap**, or similar. Each provider has its own terms, attribution requirements, and rate limits. Keep attributions visible (MapLibre attribution control) and comply with each provider’s rules.

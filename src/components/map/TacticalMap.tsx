@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import maplibregl from "maplibre-gl";
-import type { StyleSpecification } from "maplibre-gl";
+import { Map, NavigationControl, setWorkerUrl, type StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 
 import { DEFAULT_MAP_CITIES, type MapCityPreset } from "../../lib/map-cities";
+
+// Vite does not resolve the v6 worker from import.meta.url. Set it once before any map is created.
+setWorkerUrl(workerUrl);
 
 export { DEFAULT_MAP_CITIES, type MapCityPreset };
 
@@ -126,7 +129,7 @@ export default function TacticalMap({
   initialViewModeId,
 }: TacticalMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<maplibregl.Map | null>(null);
+  const mapRef = useRef<Map | null>(null);
   const [lng, setLng] = useState(initialCenter[0]);
   const [lat, setLat] = useState(initialCenter[1]);
   const [zoom, setZoom] = useState(initialZoom);
@@ -176,7 +179,7 @@ export default function TacticalMap({
     const initialStyleMode = resolveViewMode(activeViewModeId, viewModes);
     const initialStyle = buildRasterStyle(initialStyleMode);
 
-    const map = new maplibregl.Map({
+    const map = new Map({
       container: el,
       style: initialStyle,
       center,
@@ -184,7 +187,7 @@ export default function TacticalMap({
       attributionControl: true,
       maxZoom: initialStyleMode.maxzoom ?? 19,
     });
-    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
+    map.addControl(new NavigationControl({ showCompass: true }), "top-right");
     mapRef.current = map;
 
     map.on("moveend", syncFromMap);

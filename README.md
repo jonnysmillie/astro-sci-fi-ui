@@ -17,7 +17,7 @@ See [`.env.example`](.env.example). Set **`PUBLIC_FEATURE_INTEL_ML=false`** to d
 
 ## Stack
 
-Astro 6, Tailwind v4 (`@tailwindcss/vite`), React where needed (uPlot, MapLibre, Framer Motion, TensorFlow.js on `/intel`).
+Astro 7, Tailwind v4 (`@tailwindcss/vite`), React where needed (uPlot, MapLibre, Framer Motion, TensorFlow.js on `/intel`).
 
 ## Routes
 
@@ -72,4 +72,4 @@ import Panel from "../components/core/Panel.astro";
 | `npm run build` | Production build |
 | `npm run preview` | Preview build |
 
-**Node ≥ 22.23.4** (Astro 6, and the October 21, 2026 Node.js security releases).
+**Node ≥ 22.23.4** (Astro 7, and the October 21, 2026 Node.js security releases).
