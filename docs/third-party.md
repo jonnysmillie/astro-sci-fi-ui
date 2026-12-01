@@ -16,7 +16,7 @@ Additional presets may pull tiles from **Carto**, **OpenTopoMap**, or similar. E
 
 ## YouTube embeds
 
-The `/intel` route embeds YouTube for a **decorative / layout** demo. YouTube’s terms apply to the embed. **Cross-origin restrictions** mean page JavaScript cannot read pixels from the iframe; any “analysis” UI that targets that stream would require a separate pipeline (not in this template).
+The `/intel` route embeds YouTube for a **decorative / layout** demo: NASA Johnson’s public-domain film [Earth from Space in 4K – Expedition 65 Edition](https://www.youtube.com/watch?v=yQNEKTOL_oA). YouTube’s terms apply to the embed. **Cross-origin restrictions** mean page JavaScript cannot read pixels from the iframe; any “analysis” UI that targets that stream would require a separate pipeline (not in this template).
 
 ## TensorFlow.js and COCO-SSD
 
